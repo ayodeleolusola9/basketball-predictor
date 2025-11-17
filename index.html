@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basketball Predictor</title>
+    <style>
+        body { 
+            font-family: Arial; 
+            padding: 20px; 
+            background: linear-gradient(blue, red);
+            color: white;
+        }
+        .card { 
+            background: white; 
+            padding: 20px; 
+            margin: 10px; 
+            border-radius: 10px; 
+            color: black;
+        }
+        input, button { 
+            width: 100%; 
+            padding: 15px; 
+            margin: 10px 0; 
+            font-size: 16px;
+        }
+        button { 
+            background: blue; 
+            color: white; 
+            border: none; 
+            border-radius: 5px;
+        }
+        .result { 
+            font-size: 24px; 
+            font-weight: bold; 
+            text-align: center; 
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🏀 Basketball Predictor</h1>
+    
+    <div class="card">
+        <h3>Team A</h3>
+        <input type="number" id="aOffense" placeholder="Avg Points Scored">
+        <input type="number" id="aDefense" placeholder="Avg Points Allowed">
+    </div>
+
+    <div class="card">
+        <h3>Team B</h3>
+        <input type="number" id="bOffense" placeholder="Avg Points Scored">
+        <input type="number" id="bDefense" placeholder="Avg Points Allowed">
+    </div>
+
+    <div class="card">
+        <input type="number" id="leagueAvg" value="112" placeholder="League Average">
+        <button onclick="calculate()">Calculate Predictions</button>
+    </div>
+
+    <div class="card" id="results" style="display:none">
+        <h3>Predictions</h3>
+        <div>Team A: <span id="predA" class="result">0</span></div>
+        <div>Team B: <span id="predB" class="result">0</span></div>
+        <div>Total: <span id="predTotal" class="result">0</span></div>
+    </div>
+
+    <script>
+        function calculate() {
+            var aOff = parseFloat(document.getElementById('aOffense').value) || 0;
+            var aDef = parseFloat(document.getElementById('aDefense').value) || 0;
+            var bOff = parseFloat(document.getElementById('bOffense').value) || 0;
+            var bDef = parseFloat(document.getElementById('bDefense').value) || 0;
+            var league = parseFloat(document.getElementById('leagueAvg').value) || 112;
+
+            var predA = (aOff * bDef) / league;
+            var predB = (bOff * aDef) / league;
+            var total = predA + predB;
+
+            document.getElementById('predA').textContent = predA.toFixed(1);
+            document.getElementById('predB').textContent = predB.toFixed(1);
+            document.getElementById('predTotal').textContent = total.toFixed(1);
+            document.getElementById('results').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
